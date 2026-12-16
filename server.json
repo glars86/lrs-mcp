@@ -1,0 +1,21 @@
+{
+    "$schema":  "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+    "name":  "io.github.glars86/lrs-mcp",
+    "title":  "LRS Interactive",
+    "description":  "Pay-per-use web search, PDF, website, company and Base data tools with buyer-controlled x402.",
+    "repository":  {
+                       "url":  "https://github.com/glars86/lrs-agent-toolkit",
+                       "source":  "github"
+                   },
+    "version":  "0.2.0",
+    "packages":  [
+                     {
+                         "registryType":  "npm",
+                         "identifier":  "@lrsinteractive/mcp",
+                         "version":  "0.2.0",
+                         "transport":  {
+                                           "type":  "stdio"
+                                       }
+                     }
+                 ]
+}

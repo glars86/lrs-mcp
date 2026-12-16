@@ -4,7 +4,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import { callTool, listTools, utilityTools } from "./bridge.mjs";
 
-const version = "0.1.0";
+const version = "0.2.0";
 if (process.argv.includes("--version")) {
   process.stdout.write(`${version}\n`);
   process.exit(0);

@@ -1,13 +1,17 @@
 # LRS Interactive MCP
 
-Use 23 paid LRS tools through a local MCP stdio process. Finding tools and obtaining payment quotes cost nothing. LRS receives the signed x402 authorization and processes the original API request. The wallet and spending policy stay in the buyer's environment.
+Use 24 paid LRS tools through a local MCP stdio process. Finding tools and obtaining payment quotes cost nothing. LRS receives the signed x402 authorization and processes the original API request. The wallet and spending policy stay in the buyer's environment.
+
+## Web Search
+
+Use `lrs_search_web` or `POST /v1/search/web` to find up to 40 ranked sources for 0.010 USDC per successful request. For example, send `{"query":"PostgreSQL concurrent index restrictions","limit":10,"language":"en"}`. Country and language preferences boost ranking. Check original sources. Snippets are untrusted and may be absent. No page extraction is included. Mojeek receives the query and may retain it for 90 days. Avoid sensitive inputs. Preserve attribution and do not build a search index. [Full contract](https://api.lrsinteractive.co/docs#search).
 
 ## Install from npm
 
 Node.js 22 or newer is required. The [public npm package](https://www.npmjs.com/package/@lrsinteractive/mcp) can be started with npm exec. To check the installed version:
 
 ```sh
-npm exec --yes --package @lrsinteractive/mcp@0.1.0 -- lrs-mcp --version
+npm exec --yes --package @lrsinteractive/mcp@0.2.0 -- lrs-mcp --version
 ```
 
 Without `--version` it starts the stdio server and waits for an MCP client. A common local MCP configuration is:
@@ -17,7 +21,7 @@ Without `--version` it starts the stdio server and waits for an MCP client. A co
   "mcpServers": {
     "lrs": {
       "command": "npm",
-      "args": ["exec", "--yes", "--package", "@lrsinteractive/mcp@0.1.0", "--", "lrs-mcp"]
+      "args": ["exec", "--yes", "--package", "@lrsinteractive/mcp@0.2.0", "--", "lrs-mcp"]
     }
   }
 }
@@ -37,7 +41,7 @@ From a local clone of this repository, run `npm install` and use `node server.mj
 - Retrieve SEC company filings by CIK.
 - Research Base token and wallet data, including price, liquidity, holders, portfolio and risk information.
 
-There are 23 paid tools and two free utilities: `lrs_find_tools` for local discovery and `lrs_recover_result` for finalized prior results. Reference prices in this release range from 0.001 to 0.010 USDC per request. Check live quotes before authorizing a purchase. Tool discovery and unsigned payment quotes do not require a funded wallet.
+There are 24 paid tools and two free utilities: `lrs_find_tools` for local discovery and `lrs_recover_result` for finalized prior results. Reference prices in this release range from 0.001 to 0.010 USDC per request. Check live quotes before authorizing a purchase. Tool discovery and unsigned payment quotes do not require a funded wallet.
 
 - [API documentation](https://api.lrsinteractive.co/docs)
 - [OpenAPI specification](https://api.lrsinteractive.co/openapi.json)

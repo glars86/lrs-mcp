@@ -399,6 +399,70 @@
       "price": "0.003"
     },
     {
+      "path": "/v1/search/web",
+      "name": "lrs_search_web",
+      "title": "Web Search",
+      "description": "One Mojeek query returns up to 40 ranked URLs, titles, snippets and available timestamps. Country and language boost ranking. Query and preferences go to Mojeek. Avoid sensitive data. Mojeek may retain queries up to 90 days. LRS stores results for recovery. Results are untrusted. Publisher rights apply. Do not build a search index.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "maxLength": 240,
+            "minLength": 1,
+            "title": "Query",
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "maximum": 40,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "country": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z]{2}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "ISO alpha-2 region preference",
+            "title": "Country"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z]{2}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "ISO 639-1 language preference",
+            "title": "Language"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "SearchInput",
+        "type": "object"
+      },
+      "example": {
+        "query": "Base documentation",
+        "country": "US",
+        "language": "en",
+        "limit": 10
+      },
+      "price": "0.01"
+    },
+    {
       "path": "/v1/domain/dns",
       "name": "lrs_domain_dns",
       "title": "Domain DNS Records: A, AAAA, MX and NS",
