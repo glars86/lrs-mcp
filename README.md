@@ -11,7 +11,7 @@ Use `lrs_search_web` or `POST /v1/search/web` to find up to 40 ranked sources fo
 Node.js 22 or newer is required. The [public npm package](https://www.npmjs.com/package/@lrsinteractive/mcp) can be started with npm exec. To check the installed version:
 
 ```sh
-npm exec --yes --package @lrsinteractive/mcp@0.2.0 -- lrs-mcp --version
+npm exec --yes --package @lrsinteractive/mcp@0.2.1 -- lrs-mcp --version
 ```
 
 Without `--version` it starts the stdio server and waits for an MCP client. A common local MCP configuration is:
@@ -21,7 +21,7 @@ Without `--version` it starts the stdio server and waits for an MCP client. A co
   "mcpServers": {
     "lrs": {
       "command": "npm",
-      "args": ["exec", "--yes", "--package", "@lrsinteractive/mcp@0.2.0", "--", "lrs-mcp"]
+      "args": ["exec", "--yes", "--package", "@lrsinteractive/mcp@0.2.1", "--", "lrs-mcp"]
     }
   }
 }
@@ -92,3 +92,7 @@ Use the customer's scheduler and durable spending store. Enable a job only after
 ## Hosting choice
 
 Use local stdio first. It adds no LRS-hosting infrastructure and keeps wallet signing and workflow state with buyers. A remote Streamable HTTP MCP endpoint would simplify setup for cloud clients and allow native discovery, but needs origin checks, bounded sessions, rate and capacity parity, and a guarded deployment. A remote bridge would still accept only signed payment authorizations and forward them to the existing payment and recovery system. This server does not expose a remote transport. The MIT license applies to this MCP wrapper repository, not to the separately operated LRS API backend or access to paid services.
+
+## Gemini CLI and Grok Build
+
+Gemini CLI: `gemini extensions install https://github.com/glars86/lrs-mcp` (Node.js 22+). The extension pins the published npm release. For Grok Build the public source includes a Grok plugin manifest; marketplace inclusion is subject to review. Neither installation provides a wallet or authorizes payment. The local wrapper contacts https://api.lrsinteractive.co only when a network tool is called; npm downloads the pinned package and dependencies when needed. No API key or wallet credential is requested by either plugin. For live payment terms, use the existing buyer-controlled integration, never a pasted key.

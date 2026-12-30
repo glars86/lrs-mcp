@@ -1,0 +1,11 @@
+{
+  "name": "lrs-interactive",
+  "version": "0.2.1",
+  "description": "LRS Interactive: 24 pay-per-call web search, web extraction, PDF, domain, SEC filings and Base blockchain research tools. Buyer-authorized x402 payments.",
+  "author": {
+    "name": "LRS Interactive LLC"
+  },
+  "homepage": "https://lrsinteractive.co",
+  "license": "MIT",
+  "mcpServers": "./.mcp.json"
+}

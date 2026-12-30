@@ -1,0 +1,18 @@
+{
+  "name": "lrs-mcp",
+  "version": "0.2.1",
+  "description": "LRS Interactive: 24 pay-per-call web search, web extraction, PDF, domain, SEC filings and Base blockchain research tools. Buyer-authorized x402 payments.",
+  "mcpServers": {
+    "lrs": {
+      "command": "npx",
+      "args": [
+        "--yes",
+        "--package",
+        "@lrsinteractive/mcp@0.2.1",
+        "--",
+        "lrs-mcp"
+      ]
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

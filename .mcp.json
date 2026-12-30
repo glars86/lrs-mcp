@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "lrs": {
+      "command": "npx",
+      "args": [
+        "--yes",
+        "--package",
+        "@lrsinteractive/mcp@0.2.1",
+        "--",
+        "lrs-mcp"
+      ]
+    }
+  }
+}
